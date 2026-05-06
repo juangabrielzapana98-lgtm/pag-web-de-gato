@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abril 🐱 la gatita de Rosa Liz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --rose:#e8a0b0;--rose-d:#c96a82;--rose-l:#fce8ee;
+  --cream:#fdf6f0;--warm:#f8ede8;--brown:#7a4e3a;
+  --text:#2d1a10;--muted:#8a6557;--border:#e8d5ce;--border2:#d4b8ae;
+  --bg:#ffffff;--bg2:#fdf6f0;--rad:14px;--rads:8px
+}
+body{font-family:'Lora',serif;color:var(--text);background:var(--bg2);min-height:100vh}
+
+.screen{display:none;padding:1.5rem;max-width:640px;margin:0 auto}
+.screen.active{display:block}
+
+.logo-area{text-align:center;padding:2.5rem 1rem 1.5rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
+.cat-logo{font-size:3.5rem;display:block;margin-bottom:.6rem;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.logo-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--text)}
+.logo-sub{font-family:'Lora',serif;font-style:italic;font-size:.9rem;color:var(--muted);margin-top:4px}
+
+.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--rad);padding:1.25rem;margin-bottom:1rem}
+.card-title{font-size:1rem;font-weight:500;margin-bottom:1rem;display:flex;align-items:center;gap:8px;color:var(--text)}
+.card-title .icon{font-size:1.1rem}
+
+label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:4px;margin-top:12px;font-family:'Lora',serif}
+label:first-of-type{margin-top:0}
+input[type=text],input[type=email],input[type=password],input[type=date],textarea{
+  width:100%;padding:9px 13px;border:1px solid var(--border2);border-radius:var(--rads);
+  font-size:.9rem;color:var(--text);background:var(--bg);font-family:'Lora',serif;
+  transition:border-color .15s,box-shadow .15s
+}
+textarea{min-height:80px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus{outline:none;border-color:var(--rose-d);box-shadow:0 0 0 3px rgba(201,106,130,.12)}
+
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:var(--rads);
+  font-size:.85rem;font-weight:500;cursor:pointer;border:1px solid var(--border2);
+  background:transparent;color:var(--text);font-family:'Lora',serif;transition:all .15s}
+.btn:hover{background:var(--bg2);border-color:var(--rose-d)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--rose-d);color:white;border-color:var(--rose-d)}
+.btn-primary:hover{background:#b85c74;border-color:#b85c74}
+.btn-sm{padding:5px 12px;font-size:.78rem}
+.btn-danger{color:#a32d2d;border-color:#f09595}
+.btn-danger:hover{background:#fcebeb}
+.btn-full{width:100%;justify-content:center;margin-top:10px}
+
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);
+  background:#3d2314;color:white;padding:10px 22px;border-radius:var(--rads);
+  font-family:'Lora',serif;font-size:.85rem;opacity:0;transition:opacity .3s;
+  pointer-events:none;z-index:999;white-space:nowrap}
+.toast.show{opacity:1}
+
+.nav-bar{background:var(--bg);border-bottom:1px solid var(--border);
+  padding:.85rem 1.25rem;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:10}
+.nav-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--text)}
+.nav-user{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--rose-l);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:.7rem;font-weight:700;color:var(--rose-d);border:1.5px solid var(--rose);
+  font-family:'Lora',serif}
+
+.cat-display{text-align:center;padding:2rem 1rem 1.5rem}
+.cat-big{font-size:5.5rem;display:block;margin-bottom:.6rem;animation:sway 4s ease-in-out infinite}
+.cat-name-big{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--text)}
+.cat-owner{font-family:'Lora',serif;font-style:italic;font-size:.95rem;color:var(--muted);margin-top:5px}
+.badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:.78rem;
+  background:var(--rose-l);color:#993556;font-weight:500;margin-top:.5rem;font-family:'Lora',serif}
+
+.stats-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1rem}
+@media(max-width:500px){.stats-mini{grid-template-columns:repeat(2,1fr)}}
+.stat-box{background:var(--bg);border:1px solid var(--border);border-radius:var(--rads);padding:.8rem;text-align:center}
+.stat-box .num{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--rose-d)}
+.stat-box .lbl{font-family:'Lora',serif;font-size:.7rem;color:var(--muted);margin-top:2px}
+
+.tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:1.25rem;gap:0}
+.tab{padding:9px 18px;font-size:.85rem;cursor:pointer;border:none;
+  border-bottom:2px solid transparent;color:var(--muted);background:transparent;
+  font-family:'Lora',serif;transition:all .15s}
+.tab.active{color:var(--rose-d);border-bottom-color:var(--rose-d);font-weight:500}
+.tab:hover{color:var(--rose-d)}
+.tab-pane{display:none}.tab-pane.active{display:block}
+
+.info-row{display:flex;justify-content:space-between;align-items:center;
+  padding:9px 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.info-row:last-child{border-bottom:none}
+.info-row .lbl{color:var(--muted);font-size:.82rem}
+.info-row .val{font-weight:500;text-align:right;color:var(--text)}
+
+.error-msg{font-size:.78rem;color:#a32d2d;margin-top:5px;display:none}
+.error-msg.show{display:block}
+.link-btn{background:none;border:none;color:var(--rose-d);cursor:pointer;
+  font-size:.82rem;text-decoration:underline;padding:0;font-family:'Lora',serif}
+
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row-between{display:flex;justify-content:space-between;align-items:center}
+
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);
+  z-index:100;align-items:center;justify-content:center;padding:1rem}
+.overlay.open{display:flex}
+.modal-box{background:var(--bg);border-radius:var(--rad);padding:1.5rem;
+  width:100%;max-width:420px;border:1px solid var(--border);
+  max-height:90vh;overflow-y:auto}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;
+  margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;color:var(--text)}
+
+.paws{text-align:center;color:var(--rose);opacity:.4;font-size:1.1rem;margin:.75rem 0}
+
+.demo-hint{text-align:center;padding:.5rem 0;font-family:'Lora',serif;font-style:italic;
+  font-size:.78rem;color:var(--muted);border-top:1px solid var(--border);margin-top:.5rem;padding-top:.75rem}
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<!-- LOGIN -->
+<div id="screen-login" class="screen active">
+  <div class="logo-area">
+    <span class="cat-logo">🐱</span>
+    <div class="logo-title">Abril & Rosa Liz</div>
+    <div class="logo-sub">el rincón de nuestra gatita</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="icon">🔒</span>Iniciar sesión</div>
+    <label>Usuario</label>
+    <input type="text" id="login-user" placeholder="rosaliz" />
+    <label>Contraseña</label>
+    <input type="password" id="login-pass" placeholder="••••••" />
+    <div id="login-error" class="error-msg"></div>
+    <button class="btn btn-primary btn-full" onclick="doLogin()">Entrar →</button>
+    <div style="text-align:center;margin-top:12px">
+      <button class="link-btn" onclick="showScreen('screen-register')">¿No tienes cuenta? Créala aquí</button>
+    </div>
+    <div class="demo-hint">cuenta demo: usuario <b>rosa</b> / contraseña <b>abril123</b></div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div id="screen-register" class="screen">
+  <div class="logo-area">
+    <span class="cat-logo">🐾</span>
+    <div class="logo-title">Crear cuenta</div>
+    <div class="logo-sub">únete al mundo de Abril</div>
+  </div>
+  <div class="card">
+    <label>Tu nombre</label>
+    <input type="text" id="reg-name" placeholder="Rosa Liz" />
+    <label>Usuario</label>
+    <input type="text" id="reg-user" placeholder="rosaliz" />
+    <label>Contraseña</label>
+    <input type="password" id="reg-pass" placeholder="mínimo 6 caracteres" />
+    <div id="reg-error" class="error-msg"></div>
+    <button class="btn btn-primary btn-full" onclick="doRegister()">✓ Crear cuenta</button>
+    <div style="text-align:center;margin-top:12px">
+      <button class="link-btn" onclick="showScreen('screen-login')">Ya tengo cuenta</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="screen-main" class="screen" style="padding:0">
+  <div class="nav-bar">
+    <div class="nav-title">🐱 Abril</div>
+    <div class="nav-user">
+      <span class="avatar" id="nav-avatar">RL</span>
+      <span id="nav-username">Rosa Liz</span>
+      <button class="btn btn-sm" onclick="doLogout()" title="Cerrar sesión">salir</button>
+    </div>
+  </div>
+
+  <div style="padding:1.25rem;max-width:640px;margin:0 auto">
+    <div class="cat-display">
+      <span class="cat-big" id="cat-emoji-display">🐱</span>
+      <div class="cat-name-big" id="cat-name-display">Abril</div>
+      <div class="cat-owner">la gatita de <span id="owner-display">Rosa Liz</span></div>
+      <div><span class="badge" id="cat-breed-display">Gatita especial</span></div>
+    </div>
+
+    <div class="stats-mini">
+      <div class="stat-box"><div class="num" id="stat-age">—</div><div class="lbl">edad</div></div>
+      <div class="stat-box"><div class="num" id="stat-days">—</div><div class="lbl">días juntas</div></div>
+      <div class="stat-box"><div class="num">∞</div><div class="lbl">mimos al día</div></div>
+      <div class="stat-box"><div class="num">💕</div><div class="lbl">amor puro</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('tab-perfil',this)">Perfil</button>
+      <button class="tab" onclick="switchTab('tab-fechas',this)">Fechas</button>
+      <button class="tab" onclick="switchTab('tab-cuenta',this)">Mi cuenta</button>
+    </div>
+
+    <div id="tab-perfil" class="tab-pane active">
+      <div class="card">
+        <div class="row-between" style="margin-bottom:.75rem">
+          <div class="card-title" style="margin-bottom:0"><span class="icon">🐱</span>Sobre Abril</div>
+          <button class="btn btn-sm" onclick="openEditCat()">✏️ Editar</button>
+        </div>
+        <div class="info-row"><span class="lbl">Nombre</span><span class="val" id="prof-name">Abril</span></div>
+        <div class="info-row"><span class="lbl">Raza</span><span class="val" id="prof-breed">—</span></div>
+        <div class="info-row"><span class="lbl">Color de pelaje</span><span class="val" id="prof-color">—</span></div>
+        <div class="info-row"><span class="lbl">Personalidad</span><span class="val" id="prof-personality">—</span></div>
+        <div class="info-row"><span class="lbl">Comida favorita</span><span class="val" id="prof-food">—</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">💕</span>Descripción</div>
+        <p style="font-size:.88rem;color:var(--muted);line-height:1.8;font-style:italic" id="prof-bio">Agrega una descripción sobre tu gatita...</p>
+      </div>
+    </div>
+
+    <div id="tab-fechas" class="tab-pane">
+      <div class="card">
+        <div class="row-between" style="margin-bottom:.75rem">
+          <div class="card-title" style="margin-bottom:0"><span class="icon">📅</span>Fechas importantes</div>
+          <button class="btn btn-sm" onclick="openEditDates()">✏️ Editar</button>
+        </div>
+        <div class="info-row"><span class="lbl">Fecha de nacimiento</span><span class="val" id="date-birth">—</span></div>
+        <div class="info-row"><span class="lbl">Llegó a casa</span><span class="val" id="date-home">—</span></div>
+        <div class="info-row"><span class="lbl">Primera vacuna</span><span class="val" id="date-vac1">—</span></div>
+        <div class="info-row"><span class="lbl">Última vacuna</span><span class="val" id="date-vac2">—</span></div>
+        <div class="info-row"><span class="lbl">Próxima visita al vet</span><span class="val" id="date-vet">—</span></div>
+        <div class="info-row"><span class="lbl">Próxima desparasitación</span><span class="val" id="date-depar">—</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">⭐</span>Notas especiales</div>
+        <p style="font-size:.88rem;color:var(--muted);line-height:1.8;white-space:pre-wrap" id="date-notes">Agrega recordatorios o notas importantes...</p>
+      </div>
+    </div>
+
+    <div id="tab-cuenta" class="tab-pane">
+      <div class="card">
+        <div class="card-title"><span class="icon">👤</span>Mi cuenta</div>
+        <div class="info-row"><span class="lbl">Nombre</span><span class="val" id="acc-name">—</span></div>
+        <div class="info-row"><span class="lbl">Usuario</span><span class="val" id="acc-user">—</span></div>
+        <div class="paws">🐾 🐾 🐾</div>
+        <button class="btn btn-sm" onclick="openEditAccount()">✏️ Editar nombre</button>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">🚪</span>Sesión</div>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:1rem;line-height:1.7">
+          Tus datos se guardan automáticamente en este dispositivo con localStorage.
+        </p>
+        <button class="btn btn-danger btn-full" onclick="doLogout()">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div id="modal-editcat" class="overlay">
+  <div class="modal-box">
+    <div class="modal-title">Editar perfil de Abril <button class="btn btn-sm" onclick="closeModal('modal-editcat')">✕</button></div>
+    <label>Nombre de tu gata</label><input type="text" id="e-name" />
+    <label>Emoji</label><input type="text" id="e-emoji" placeholder="🐱" maxlength="2" />
+    <label>Raza</label><input type="text" id="e-breed" placeholder="Siamesa, Persa, Mestiza..." />
+    <label>Color de pelaje</label><input type="text" id="e-color" placeholder="Naranja, Blanco y negro..." />
+    <label>Personalidad</label><input type="text" id="e-personality" placeholder="Juguetona, tranquila..." />
+    <label>Comida favorita</label><input type="text" id="e-food" placeholder="Croquetas de pollo..." />
+    <label>Descripción</label><textarea id="e-bio" placeholder="Cuéntanos sobre tu gatita..."></textarea>
+    <div class="row" style="margin-top:14px">
+      <button class="btn btn-primary" onclick="saveCat()">✓ Guardar</button>
+      <button class="btn" onclick="closeModal('modal-editcat')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-editdates" class="overlay">
+  <div class="modal-box">
+    <div class="modal-title">Editar fechas <button class="btn btn-sm" onclick="closeModal('modal-editdates')">✕</button></div>
+    <label>Fecha de nacimiento</label><input type="date" id="d-birth" />
+    <label>Llegó a casa</label><input type="date" id="d-home" />
+    <label>Primera vacuna</label><input type="date" id="d-vac1" />
+    <label>Última vacuna</label><input type="date" id="d-vac2" />
+    <label>Próxima visita al vet</label><input type="date" id="d-vet" />
+    <label>Próxima desparasitación</label><input type="date" id="d-depar" />
+    <label>Notas especiales</label><textarea id="d-notes" placeholder="Recordatorios, observaciones..."></textarea>
+    <div class="row" style="margin-top:14px">
+      <button class="btn btn-primary" onclick="saveDates()">✓ Guardar</button>
+      <button class="btn" onclick="closeModal('modal-editdates')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-editacc" class="overlay">
+  <div class="modal-box">
+    <div class="modal-title">Editar cuenta <button class="btn btn-sm" onclick="closeModal('modal-editacc')">✕</button></div>
+    <label>Tu nombre</label><input type="text" id="a-name" />
+    <div class="row" style="margin-top:14px">
+      <button class="btn btn-primary" onclick="saveAccount()">✓ Guardar</button>
+      <button class="btn" onclick="closeModal('modal-editacc')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEMO={username:'rosa',password:'abril123',name:'Rosa Liz'};
+const DEMO_CAT={name:'Abril',emoji:'🐱',breed:'Gatita especial',color:'Atigrada',personality:'Juguetona y mimosa',food:'Croquetas de atún',bio:'Abril llegó a nuestras vidas trayendo alegría, ronroneos y huellas de patitas en cada rincón del corazón.'};
+const DEMO_DATES={birth:'2022-04-15',home:'2022-06-01',vac1:'2022-07-10',vac2:'2023-07-10',vet:'2026-07-15',depar:'2026-06-01',notes:'Recordar llevar cartilla de vacunación al vet.\nLe encanta jugar por las mañanas.'};
+let CU=null;
+
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300);}
+function skey(u,t){return`abril_${u}_${t}`;}
+function lsGet(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function getUsers(){return lsGet('abril_users')||{};}
+function setUsers(u){lsSet('abril_users',u);}
+
+function doLogin(){
+  const u=document.getElementById('login-user').value.trim();
+  const p=document.getElementById('login-pass').value;
+  const err=document.getElementById('login-error');
+  err.classList.remove('show');
+  if(!u||!p){err.textContent='Completa todos los campos';err.classList.add('show');return;}
+  if(u===DEMO.username&&p===DEMO.password){CU={username:u,name:DEMO.name};initSession();return;}
+  const users=getUsers();
+  if(users[u]&&users[u].password===p){CU={username:u,name:users[u].name};initSession();}
+  else{err.textContent='Usuario o contraseña incorrectos';err.classList.add('show');}
+}
+function doRegister(){
+  const name=document.getElementById('reg-name').value.trim();
+  const u=document.getElementById('reg-user').value.trim();
+  const p=document.getElementById('reg-pass').value;
+  const err=document.getElementById('reg-error');
+  err.classList.remove('show');
+  if(!name||!u||!p){err.textContent='Completa todos los campos';err.classList.add('show');return;}
+  if(p.length<6){err.textContent='La contraseña debe tener al menos 6 caracteres';err.classList.add('show');return;}
+  if(u===DEMO.username){err.textContent='Ese usuario ya existe';err.classList.add('show');return;}
+  const users=getUsers();
+  if(users[u]){err.textContent='Ese usuario ya existe';err.classList.add('show');return;}
+  users[u]={password:p,name};setUsers(users);
+  CU={username:u,name};initSession();toast('¡Cuenta creada! Bienvenida 🐾');
+}
+function doLogout(){CU=null;lsSet('abril_session',null);showScreen('screen-login');toast('Sesión cerrada 👋');}
+
+function initSession(){
+  lsSet('abril_session',CU);
+  const isDemo=CU.username===DEMO.username;
+  const cat=lsGet(skey(CU.username,'cat'))||(isDemo?DEMO_CAT:{name:'Mi gatita',emoji:'🐱',breed:'',color:'',personality:'',food:'',bio:''});
+  const dates=lsGet(skey(CU.username,'dates'))||(isDemo?DEMO_DATES:{birth:'',home:'',vac1:'',vac2:'',vet:'',depar:'',notes:''});
+  renderMain(cat,dates);showScreen('screen-main');
+  document.getElementById('login-user').value='';document.getElementById('login-pass').value='';
+}
+
+function fmt(s){if(!s)return'—';const[y,m,d]=s.split('-');const ms=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];return`${parseInt(d)} ${ms[parseInt(m)-1]} ${y}`;}
+function calcAge(s){if(!s)return'—';const b=new Date(s),n=new Date();let y=n.getFullYear()-b.getFullYear(),mo=n.getMonth()-b.getMonth();if(mo<0){y--;mo+=12;}if(y>0)return y+(y===1?' año':' años');if(mo>0)return mo+(mo===1?' mes':' meses');return'recién nacida';}
+function calcDays(s){if(!s)return'—';const d=Math.floor((new Date()-new Date(s))/(864e5));return d>0?d+'d':'hoy';}
+
+function renderMain(cat,dates){
+  document.getElementById('nav-username').textContent=CU.name;
+  document.getElementById('nav-avatar').textContent=CU.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('cat-emoji-display').textContent=cat.emoji||'🐱';
+  document.getElementById('cat-name-display').textContent=cat.name||'Abril';
+  document.getElementById('owner-display').textContent=CU.name;
+  document.getElementById('cat-breed-display').textContent=cat.breed||'Gatita especial';
+  document.getElementById('prof-name').textContent=cat.name||'—';
+  document.getElementById('prof-breed').textContent=cat.breed||'—';
+  document.getElementById('prof-color').textContent=cat.color||'—';
+  document.getElementById('prof-personality').textContent=cat.personality||'—';
+  document.getElementById('prof-food').textContent=cat.food||'—';
+  document.getElementById('prof-bio').textContent=cat.bio||'Agrega una descripción sobre tu gatita...';
+  document.getElementById('stat-age').textContent=calcAge(dates.birth);
+  document.getElementById('stat-days').textContent=calcDays(dates.home);
+  document.getElementById('date-birth').textContent=fmt(dates.birth);
+  document.getElementById('date-home').textContent=fmt(dates.home);
+  document.getElementById('date-vac1').textContent=fmt(dates.vac1);
+  document.getElementById('date-vac2').textContent=fmt(dates.vac2);
+  document.getElementById('date-vet').textContent=fmt(dates.vet);
+  document.getElementById('date-depar').textContent=fmt(dates.depar);
+  document.getElementById('date-notes').textContent=dates.notes||'Agrega recordatorios o notas importantes...';
+  document.getElementById('acc-name').textContent=CU.name;
+  document.getElementById('acc-user').textContent=CU.username;
+}
+
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+
+function openEditCat(){
+  const isDemo=CU.username===DEMO.username;
+  const cat=lsGet(skey(CU.username,'cat'))||(isDemo?DEMO_CAT:{});
+  document.getElementById('e-name').value=cat.name||'';
+  document.getElementById('e-emoji').value=cat.emoji||'🐱';
+  document.getElementById('e-breed').value=cat.breed||'';
+  document.getElementById('e-color').value=cat.color||'';
+  document.getElementById('e-personality').value=cat.personality||'';
+  document.getElementById('e-food').value=cat.food||'';
+  document.getElementById('e-bio').value=cat.bio||'';
+  openModal('modal-editcat');
+}
+function saveCat(){
+  const cat={name:document.getElementById('e-name').value.trim()||'Mi gatita',emoji:document.getElementById('e-emoji').value||'🐱',breed:document.getElementById('e-breed').value.trim(),color:document.getElementById('e-color').value.trim(),personality:document.getElementById('e-personality').value.trim(),food:document.getElementById('e-food').value.trim(),bio:document.getElementById('e-bio').value.trim()};
+  lsSet(skey(CU.username,'cat'),cat);
+  const isDemo=CU.username===DEMO.username;
+  const dates=lsGet(skey(CU.username,'dates'))||(isDemo?DEMO_DATES:{});
+  renderMain(cat,dates);closeModal('modal-editcat');toast('Perfil guardado 🐾');
+}
+
+function openEditDates(){
+  const isDemo=CU.username===DEMO.username;
+  const dates=lsGet(skey(CU.username,'dates'))||(isDemo?DEMO_DATES:{});
+  document.getElementById('d-birth').value=dates.birth||'';
+  document.getElementById('d-home').value=dates.home||'';
+  document.getElementById('d-vac1').value=dates.vac1||'';
+  document.getElementById('d-vac2').value=dates.vac2||'';
+  document.getElementById('d-vet').value=dates.vet||'';
+  document.getElementById('d-depar').value=dates.depar||'';
+  document.getElementById('d-notes').value=dates.notes||'';
+  openModal('modal-editdates');
+}
+function saveDates(){
+  const dates={birth:document.getElementById('d-birth').value,home:document.getElementById('d-home').value,vac1:document.getElementById('d-vac1').value,vac2:document.getElementById('d-vac2').value,vet:document.getElementById('d-vet').value,depar:document.getElementById('d-depar').value,notes:document.getElementById('d-notes').value.trim()};
+  lsSet(skey(CU.username,'dates'),dates);
+  const isDemo=CU.username===DEMO.username;
+  const cat=lsGet(skey(CU.username,'cat'))||(isDemo?DEMO_CAT:{});
+  renderMain(cat,dates);closeModal('modal-editdates');toast('Fechas guardadas 📅');
+}
+
+function openEditAccount(){document.getElementById('a-name').value=CU.name;openModal('modal-editacc');}
+function saveAccount(){
+  const name=document.getElementById('a-name').value.trim();if(!name)return;
+  CU.name=name;lsSet('abril_session',CU);
+  if(CU.username!==DEMO.username){const users=getUsers();if(users[CU.username]){users[CU.username].name=name;setUsers(users);}}
+  const isDemo=CU.username===DEMO.username;
+  const cat=lsGet(skey(CU.username,'cat'))||(isDemo?DEMO_CAT:{});
+  const dates=lsGet(skey(CU.username,'dates'))||(isDemo?DEMO_DATES:{});
+  renderMain(cat,dates);closeModal('modal-editacc');toast('Nombre actualizado ✨');
+}
+
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');btn.classList.add('active');
+}
+
+const saved=lsGet('abril_session');
+if(saved&&saved.username){CU=saved;initSession();}
+</script>
+</body>
+</html>
